@@ -1,4 +1,4 @@
-1 Two sum9. 
+1 Two sum. 
 
 En este problema basicamente uso un doble for para ir recorriendo todo el arreglo, el primero se queda en un numero mientras el otro recorre todo el arreglo, para asi poder probar todas las combinaciones, y con el if solo el resultado cuando ambos numeros dan de resultado target
 
@@ -20,6 +20,33 @@ return listaF;
 }
 
 return listaF;
+    }
+}
+9. Palindrome Number
+
+Aqui primeramente vuelvo el numero una cadena de caracteres, y con un for reviso ambos lados de la cadena, asi si es palindromo se comparara con su espejo hasta completar el largo total, en caso de no serlo simplemente llega a el return false
+class Solution {
+    public boolean isPalindrome(int x) {
+        boolean palindromo = true;
+        char letra;
+        char letrarev;
+        String ingreso;
+
+        ingreso = String.valueOf(x);
+
+        int largo = String.valueOf(ingreso).length();
+        for (int i = 0; i < String.valueOf(ingreso).length(); i++) {
+            letra = String.valueOf(ingreso).charAt(i);
+            letrarev = String.valueOf(ingreso).charAt(largo - 1);
+            if (letra == letrarev) {
+                largo = largo - 1;
+                continue;
+            }
+            palindromo = false;
+            break;
+        }
+
+        return palindromo;
     }
 }
 13. Roman to Integer
@@ -557,7 +584,7 @@ public class Solution {
 }
 168. Excel Sheet Column Title
 
-
+Primero que nada le resto 1 para que los valores empiecen desde 0, luego uso el modulo de 26 para convertirlos en valores de 1-25 que corrspondan con las letras del abecedario, luego solo le sumo el valor de A en ASCII, para que coninsida con la letra en el mismo sistema, y lo meto en el reultado, al final divido entre 26 el residuo, y si quedo algo entonces habia una segunda letra que exedia el valor de 1-25 del primer modulo, y se repite el proceso del while
 class Solution {
     public String convertToTitle(int columnNumber) {
 String resultado = "";
@@ -575,7 +602,9 @@ char letra = (char) ('A' + residuo);
 }
 }
 
-169. Majority Element171. Excel Sheet Column Number
+169. Majority Element
+
+Aqui es mas logico el problema, ya que si yo ordeno de menor a mayor ocn el array y me aseguran que el elemento mayoritario siempre sera mas de la mitad, entonces significa que el numero en medio si o si debe de ser el mayoritario, por eso solo ordeno, y luego divido a la mitad (-1 para que coinsida con el arreglo) y regreso ese numero
 class Solution {
     public int majorityElement(int[] nums) {
         Arrays.sort(nums);
@@ -583,7 +612,24 @@ class Solution {
         return nums[mitad];
     }
 }
+171. Excel Sheet Column Number
+
+Este es mas cencillo que el anterior, solo leo cada caracter en el for, y con ayuda de el valor de A en ACII solo convierto la letra en numero, (como A en ACII vale 65 al restarle A a cualquier letra de entre A-Z dara la convercion del 0-25, para eso tambien el mas 1, para que quede a 26), y ya el acumulador lo suma y pues acumula hasta que se acaba el for
+class Solution {
+    public int titleToNumber(String columnTitle) {
+        int acumulador =0;
+        for (int i=0; i<columnTitle.length();i++){
+char letra=columnTitle.charAt(i);
+int conversor=letra -'A'+1;
+acumulador=acumulador*26+conversor;
+
+        }
+        return acumulador;
+    }
+}
 190. Reverse Bits
+
+Primero uso un for que dura los 32 bit que se van a recorrer, pregunta si el ultimo numero es uno, si lo es entonces se le agrega al resultado (despues de recorrelo claro), asi me aseguro de repetar lo 0s que haya, y ya solo lo recorro las 32 veces para pasarlo al lado izquierdo
 class Solution {
     public int reverseBits(int n) {
 int res = 0;
@@ -600,6 +646,8 @@ res = (res << 1) + bit;
     }
 }
 191. Number of 1 Bits
+
+La idea de este ciclo es ir haciendo el proceso para convertir un numero a binario, con la diferencia de que solo voy a gaurdar con un if y res cada vez que sea uno, si no lo es no pasa nada y n se sigue dividiendo entre dos hasta que ya no se pueda 
 class Solution {
     public int hammingWeight(int n) {
         int res=0;
@@ -613,6 +661,8 @@ n=n/2;
     }
 }
 203. Remove Linked List Elements
+
+Aqui primero que nada creo un nodo nuevo antes del primero, por si el primero es el que quiero borrar y por si se borra la cabeza o todos los nodos siempre poder leer lo que haya, luego hago el proceso que haria con una cadena, veo si el siguiente es el que quiero borrar, si lo es a ese lo igualo al siguiente 
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -643,6 +693,8 @@ class Solution {
     }
 }
 205. Isomorphic Strings
+
+Primero que nada saco la "regla"/patron de cada cadena, para ello uso un for que recorre toda la cadena, primero veo que letra es, y luego veo si mi arreglo identificador en la posicion letra esta vacio o no (me apoyo de el valor de la letra en ASCII, por ello identificaro mide 256, todos los caracterres existentes), si esta vacio entonces se le asigna el valor de nombrador, que en el primer caso es uno, y no va a volver a repetir ese numero, aun si se encuentra con la misma letra, una vez nombre la letra con un numero meto ese identificador en el areglo que guarda el resultado, asi cada letra tiene un identificador, aun si se repite la misma letra va a tener el mismo identificador, y ya solo la la segunda parte es un copia y pega de la primera para obtener la regla de la segunda cadena, una vez tengo ambas solo uso un for para saber si son diferentes aun en una sola parte, si lo son regresa falso, si no verdadero
 class Solution {
     public boolean isIsomorphic(String s, String t) {
       int[] regla=new int [s.length()];
@@ -678,6 +730,8 @@ return true;
     }
 }
 206. Reverse Linked List
+
+Aqui solo uso tres punteros,uno que empieza en null para cerrar el nuevo final, uno que apunta al actual y otro al siguiente, y basicamente los voy recorriendo para ir volteando la direccion de cada nodo, hasta llegar al final, en el que act sera null, por que lo habremos recorrido hasta llevarloa la cabeza 
 /**
  * Definition for singly-linked list.
  * public class ListNode {
@@ -702,6 +756,8 @@ class Solution {
     }
 }
 217. Contains Duplicate
+
+Aqui primero que nada ordeno el arreglo de menor a mayor, para que si hay repetidos queden uno al lado de el otro, y uso un for que parte el arreglo a la mitad (no era necesario, pero lo vuelve mas rapido, no?) y en ambos lados buca y su vecino de la izquierda es igual, si lo es inmediatamente sale true, si no entonces sale del for y regresa false 
 class Solution {
     public boolean containsDuplicate(int[] nums) {
      
@@ -721,6 +777,8 @@ j++;
     
 }
 219. Contains Duplicate II
+
+primero que nada uso una variable bidimencional para darle un identificador a cada variable que los empareje con su indice, luego ordeno unicamente los renglones, para que asi las columnas mantengan el orden y el indice original, luego solo uso un for y ifs para comparar si son iguales y si ademas su resta es menor o igual a k (al igual que en el anterior esto viendo desde la mitad, y comparando con el vecino de la izquierda)
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
        int[][] pares = new int[nums.length][2];
@@ -744,6 +802,8 @@ class Solution {
     }
 }
 228. Summary Ranges
+
+
 class Solution {
     public List<String> summaryRanges(int[] nums) {
        List<String> res = new ArrayList<>();
