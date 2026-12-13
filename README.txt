@@ -803,7 +803,7 @@ class Solution {
 }
 228. Summary Ranges
 
-
+Aqui simplemente recorro todo el arreglo con un for, y con el while sumo uno a i si el siguiente numero no se sale de el areglo, y si el numero siguiente es mayor al numero actual en uno, para asi cuando sea mayor en diferente proporcion se agrege la flecha y el numero del areglo en esa posicion al resultado, y claro para el caso en el que entre algun numero no consecutivo esta la primera parte del if, si el numero no era consecutivo entonces no entro al while, y por tanto solo saco el mismo numero
 class Solution {
     public List<String> summaryRanges(int[] nums) {
        List<String> res = new ArrayList<>();
@@ -822,6 +822,8 @@ class Solution {
     }
 }
 231. Power of Two
+
+Aqui la solucion es sencilla, simplemente inicio preguntando si se ingreso 1(regresa verdadero 2⁰=1) o 0, o menores(regresa falso ninguna potencia de dos es negativa), luego simplemente uso un while que se detiene hasta que el numero dividido entre dos ya no da algo exacto en 0, osea cunado entra un numero que no es potencia va a terminar en algo diferente a uno, o de plano no entra al while, por eso el ultimo if solo pregunta si el numero es uno al final, si lo es entonces si era potencia de dos
 class Solution {
     public boolean isPowerOfTwo(int n) {
         if(n==1){return true;}
@@ -834,7 +836,10 @@ class Solution {
     }
 }
 234. Palindrome Linked List
+
+Aqui elproceso es similar al de un arreglo cualquiera, primero hago un conteo de cuantos nodos hay con un while, luego hago un arreglo de ese tamaño, y con ayuda de un for y con el tamaño que ya saque vacio todo al arreglo, asi solo uso otro for que compara ambos extremos y si encuentra algo que no coincida regresa falso
 /**
+
  * Definition for singly-linked list.
  * public class ListNode {
  *     int val;
@@ -875,6 +880,8 @@ class Solution {
     }
 }
 242. Valid Anagram
+
+Aqui esta mas complicado de lo necesario, primeramente si las longitudes no coinciden de ambos arreglos regreso falso, por que entonces no podia ser anagrama, luego hago dos arreglos del tamaño de todos los caracteres en ASCII, y en cada uno leo la cadena correspondiente y voy metiendo un conteo de todos los caracteres que hay, y al final uso otro for para comparar ambos, si uno tiene un conteo que el otro no o una cantidad mayor de algun caracter, entonces no pueden ser anagramas (para este punto todavia no sabia que Arrays podia ordenar cadenas de caracteres, por eso improvice)
 class Solution {
     public boolean isAnagram(String s, String t) {
      if (s.length() != t.length()) {
@@ -899,6 +906,8 @@ class Solution {
     }
 }
 258. Add Digits
+
+Inicialmente hago un cuestionamiento orientado a conocer si el numero en cuestion es 0, ya de que de ser asi el resultado es totalmete trivial. Una vez echo eso continuo mi labor con un while, el cual reinvindica que aquel numero que le llegue sea estrictamente mayor o igual a 10, amparando que cuando el numero llegue a algo menor la serie termine. Dentro del mismo inicializamos un acumulador, que sera el responsable de llevar el producto final, por otro lado el while que le procede tiene la importante lavor de ir descomponiendo el numero en constituyentes mas pequeños, usando %10, para unicamente tomar el numero zaguero e ir particionando el numero hasta que el while culmine su labor. De esa manera resgresa al while anterior que repetira el proceso en caso de que el resultado aun no sea lo bastante infimo.
 class Solution {
     public int addDigits(int num) {
        if (num==0){return num;}
@@ -919,6 +928,13 @@ return num;
  
 
 263. Ugly Number
+
+Sabed, vuesa merced, que para dar solución a este ingenio del Número Feo me valgo de una treta de aritmética ya probada. Primeramente, si el guarismo que se nos entrega fuese la nada o aún menor que ella, dáse por falso sin más dilación; y si fuese la unidad misma, tiénese por verdadero al punto.
+
+De otro modo, dispongo tres ruedas de repetición para desmenuzar el número: pártolo primeramente por mitades tantas veces como sea menester sin que sobre resto; luego hágolo por tercias, y a la postre por quintas partes. Si tras todas estas particiones el guarismo queda reducido a la pura unidad, es señal cierta de que no lo componen otros factores primos sino el dos, el tres y el cinco. Mas si al cabo restare un número mayor que uno, sabed que encierra otros divisores ocultos y, por ende, no es de la estirpe que buscamos.
+
+Traduccion:
+Aqui reutilizo la logica de encontrar numero de factores de 2, basicamente uso 3 whiles que descomponen cada numero, primero dividiendolo por 2, luego por 3 y por ultimo por 5, si al final de todo eso el reultado es 1, es que en efecto es factor de esos numeros, en caso contrario habra quedado un residuo mayor, y porsupuesto hago un parr de preuntas iniciales en caso de que ingresen 0 o 1 o negativos
 class Solution {
     public boolean isUgly(int n) {
 if (n<=0){return false;}
@@ -941,6 +957,8 @@ return false;
     }
 }
 268. Missing Number
+
+Aqui hago uso de la primer formula desarrolada por el principe de las matematicas ((n(n+1)/2)) para sumar todos los numeros tomando unicamente el inicial y el ultimo entonces su resultado deberia de ser la suma correcta, y luego con un for sumo uno por uno cada elemento de el arreglo para tener la suma con el numero faltante, al final solo los resro, y el resultado es la diferencia entre ambas, osea lo que me estan pidiendo
 class Solution {
     public int missingNumber(int[] nums) {
      
@@ -958,7 +976,9 @@ class Solution {
         return 0;
     }
 }
-278. First Bad Version (Busqueda binaria)
+278. First Bad Version 
+
+Aqui reutilizo algo que ya habia echo, uso dos punteros que simula el inicio y el  fin de donde se va a buscar, van partiendo el arreglo hasta encontrar el correcto, si no encontro nada en la mitad, entonces descarta desde inicio hasta la mitad volviendo inicio = a la mitad +1, en el caso contrario fin se vuelve mitad, y asi consecutivamente 
 /* The isBadVersion API is defined in the parent class VersionControl.
       boolean isBadVersion(int version); */
 
@@ -980,6 +1000,8 @@ int mitad=0;
     }
 }
 283. Move Zeroes
+
+Aqui hago algo que me gusto y volvere a usar, cuento los 0s con un for que lee los caracters, y en cada ronda hago que si el caracter leido no es un cero entonces se recorre hacia a tras la misma cantidad de ceros que se hayan contado, basicamente va remplazando los ceros recorriendo los caracteres, pero como esto no borra los duplicados, si no que solo remplaza 0s al final relleno todo con los 0s que conte al final, para eliminar los duplicados  
 class Solution {
     public void moveZeroes(int[] nums) {
         int s=0;
@@ -999,6 +1021,8 @@ s++;
     }
 }
 349 Intersección de 2 Arreglos
+
+Como mencione aqui utilizo el mismo metodo para eliminar los repetidos, con la diferencia de que primero los ordeno, una vez que ya queda pura la cadena guardo su nuevo tamaño por que al eliminar repetidos quedan espacios vacios (copio y pego esto para el segundo arreglo) y ya al final solo veo si son iguales y hago que avancen si uno es mayor o menor que el otro, aprovechando que estan ordenados (a lo mejor esta demas decir que esto es por que pueden tener los mismos elementos en diferentes posiciones con valores mas altos)
 class Solution {
     public int[] intersection(int[] nums1, int[] nums2) {
     Arrays.sort(nums1);
@@ -1047,6 +1071,8 @@ class Solution {
     }
 }
 387. First Unique Character in a String
+
+Aqui uso un doble for para buscar caracter por caracter en toda la cadena si hay alguno que no se repita, primero hago que repetida comience en falso y solo si pasa que hay repetida se vuelve true, y esto se repite comparando caracter por caracter, si al final se queda verdadera ignora el ultimo if y sale -1, si no entonces regresa el indice en el que paso
 class Solution {
     public int firstUniqChar(String s) {
         for (int i = 0; i <s.length(); i++) {
@@ -1066,6 +1092,8 @@ class Solution {
     }
 }
 389. Find the Difference
+
+Aqui es casi lo mismo que con lo que hice con la formula del principe de las matematicas, y es que simplemente me apoyo de los valores de los caracteres en ASCII para en un acumulador sumar todo lode una cadena y luego restar la diferencia para saber cual es el caracter faltante, y ya solo lo regreso
 class Solution {
     public char findTheDifference(String s, String t) {
         char caracter=0;
@@ -1087,6 +1115,8 @@ sum2=sum2+caracter;
     }
 }
 392. Is Subsequence
+
+Aqui uso un doble for para recorrer ambos arreglos y comparar sus caracteres, si son iguales entonces meto ese caracter en duplicado, ademas de que rompo el segundo ciclo para no encontrar repetidos, ademas de hacer que la siguiente vuelta empiece desde ahi, para asi al final poder comparar el duplicado con la cadena s
 class Solution {
     public boolean isSubsequence(String s, String t) {
 char[] duplicado = new char[s.length()];
@@ -1112,6 +1142,8 @@ char[] duplicado = new char[s.length()];
 }
 }
 401. Binary Watch
+
+
 class Solution {
     public List<String> readBinaryWatch(int turnedOn) {
         List<String> resultado = new ArrayList<>();
