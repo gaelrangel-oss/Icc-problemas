@@ -1143,7 +1143,7 @@ char[] duplicado = new char[s.length()];
 }
 401. Binary Watch
 
-
+Para este problema uso 4 cilcos, los primeros dos basicamente recorren minuto por minuto y hora por hora, para conseguir armar todas las conbinaciones posibles, y los while de adentro hacen el mismo proceso para convertir un numero en binario (tanto con hora como con minutos[h,m]) pero en vez de construir el binario solo cuentan los unos, asi al final solo pregunto si el conteo de esos unos es el mismo que el de focos encendidos (por que cada foco prendido en binario es 1 ), y ya el segundo if hace que minutos de un digito tengan el 0, antes de ellos, y ya si pasa esto lo mete al resultado y repite
 class Solution {
     public List<String> readBinaryWatch(int turnedOn) {
         List<String> resultado = new ArrayList<>();
@@ -1177,6 +1177,8 @@ class Solution {
     }
 }
 405. Convert a Number to Hexadecimal
+
+Primero que nada preunto si es 0, para regresarlo indmediatamente, o si es menor a 0, para lo cual podria convertirlo a positivo con complemento a 2, o tambien sumarle la maxima cantidad de conbinaciones que puede tener un int, para asi volverlo positivo para mas facil (y long y L para que no se valla a desbordar), y luego hago el proceso que haria con vinario (usando modulo 16 para residuos y /16 para la reduccion), con la diferencia que uso el residuo como identificador de una variable que guarda los caracteres de los numeros en exadecimal,y ya repito el proceso concatenando los resultados 
 class Solution {
     public String toHex(int num) {
         if (num == 0) {
@@ -1198,6 +1200,8 @@ class Solution {
     }
 }
 409. Longest Palindrome
+
+Aqui la logica e ssimilar a lo que hice en otro problema, que basicamente con un reviso todos los caracteres, y voy contando cuanta de cada letra sale, y al final veo se es multiplo exacto de dos o no, por que para hacer un palindromo se necesita una cantidad par de letras, asi voy determinando la longitus maxima del arreglo 
 class Solution {
     public int longestPalindrome(String s) {
         int[] conteo = new int[128];
@@ -1221,6 +1225,8 @@ class Solution {
     }
 }
 412. Fizz Buzz
+
+Aqui la solucion es sencilla basicamente uso un for que siempre pregunta si es divicible por 3 y 5, o 3 o 5, para agregar Fizz o Buzz, y en caso de que ninguno solo se agrega el numero tal cual (convirtiendolo a string claro)
 class Solution {
     public List<String> fizzBuzz(int n) {
         String [] res=new String[n];
@@ -1239,6 +1245,8 @@ else{res[i - 1] = String.valueOf(i);}
     }
 
 414 El tercer numero maximo
+
+Este es de los mas sencillos, la logica esta en que ordeno el arrelgo de menor a mayor, luego con un metodo que ya habia usado antes elimino los repetidos (cada que hya un repetido lo cuento y cuando no encuentro un repetido lo regreso la cantidad de repetidos que encontre, para irlos recorriendo) luego solo le resto repetidos a el.length del arreglo, y al final solo pregunto si el tamaño es menor a tres regreo el numero mas grande por que solo tiene 2 elementos, en caso de que no resto 3 a la longitud, para obtener el tercer numero mas grande
 class Solution {
     public int thirdMax(int[] nums) {
         Arrays.sort(nums);
@@ -1260,6 +1268,8 @@ return nums[tam-3];
     }
 }
 415. Add Strings
+
+Aqui es igual a la suma binaria manual, uso un while mientras quede un numero por leer o un acarreo pendiente, leo el ultimo numero y lo convierto a su valor numerico (de ambos) los sumo y le plico modulo 10 para que menores a 10 se queden igual y igual o mayores que queden con un digito, mientras el acarreo si es suma/10 para guardar ese sobrante para llevarlo a laa siguiente suma, y ya cada resultando lo meto en el string builder, y al igual que pasa con los binarios queda al revez y le aplico un reverse al final para que quede bien 
 class Solution {
     public String addStrings(String num1, String num2) {
   StringBuilder resultado = new StringBuilder();
@@ -1288,6 +1298,8 @@ class Solution {
     }
 }
 485 Max Consecutive Ones
+
+Aqui es sencillo, basicamente leo toda la cadena, cuento cada uno, y en caso de encontrar un 0 guardo el conteo en mayor si esta vacio, y si no en menor, y reinicio el contador de los unos, luego si ambos ya tienen algo guardado los compara el mayor se queda en la etiqueta mayor, y el menor se reinicia, asi alcanzo a comparar todos los grupos de unos y ya el if final es para el ultimo caso, ya que ya no habria 0 que guarde en menor por tanto se compara con el ultimo conteo de unos (cabe aclarar que por eso esta afuera del if)
 class Solution {
     public int findMaxConsecutiveOnes(int[] nums) {
        int menor=0;
@@ -1319,6 +1331,8 @@ class Solution {
     }
 }
 1480 Running Sum of 1d Array
+
+Creo que este era el mas facil de todos, uso un for que recorre todo el areglo, y guardo cada caracter en un acumulador y lo voy sumando (acumulando) hasta que se acaba el arreglo, y regreso la suma final
 class Solution {
     public int[] runningSum(int[] nums) {
         for (int i=1;i<nums.length;i++){
