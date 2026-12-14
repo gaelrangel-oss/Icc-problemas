@@ -1,6 +1,6 @@
 1 Two sum. 
 
-En este problema basicamente uso un doble for para ir recorriendo todo el arreglo, el primero se queda en un numero mientras el otro recorre todo el arreglo, para asi poder probar todas las combinaciones, y con el if solo el resultado cuando ambos numeros dan de resultado target
+En este problema basicamente uso un doble for para ir recorriendo el arreglo, el primero se queda en un numero mientras el otro recorre todo el arreglo, para asi poder probar todas las combinaciones, y con el if solo el resultado cuando ambos numeros dan de resultado target
 
 
 class Solution {
@@ -214,7 +214,7 @@ class Solution {
 }
 27 Remove Element
 
-Basicamente para eliminar los repetidos uso un doble for y un contador, el contador se inicia con la longotud de nums, y cada que se encuentra un numero a eliminar se le resta en uno, mientras que para eliminar los repetidos uso el segundo for y el if, basicamente si el actual y el siguiene se repiten se mete en un for que hace que si dos son iguales el siguiente pasa a ser el actual, solo que si el siguiente tambien se es de los que se quiere eliminar se usa d--, que solo repite lo mismo para que no saltarse ninguno
+Basicamente para eliminar los repetidos uso un doble for y un contador, el contador se inicia con la longotud de nums, y cada que se encuentra un numero a eliminar se le resta en uno, mientras que para eliminar mas apariciones de val uso el segundo for y el if, basicamente si el actual y el siguiene se repiten se mete en un for que hace que si dos son iguales el siguiente pasa a ser el actual, solo que si el siguiente tambien se es de los que se quiere eliminar se usa d--, que solo repite lo mismo para que no saltarse ninguno
 class Solution {
     public int removeElement(int[] nums, int val) {
         
@@ -553,7 +553,7 @@ return true;
 }
 141. Linked List Cycle
 
-Aqui uso dos punteros, uno que va a ir avanzando de 1 en uno y 2 en dos, logicamente si el que va de 2 en dso llega a acabarse el arbol primero entonces no habia ciclo, por otro lado, si si lo hay lo retrocedera hasta que ambos queden igualados y por tanto devuelvo true 
+Aqui uso dos punteros, uno que va a ir avanzando de 1 en uno y 2 en dos, logicamente si el que va de 2 en dso llega a acabarse la lista primero entonces no habia ciclo, por otro lado, si si lo hay lo retrocedera hasta que ambos queden igualados y por tanto devuelvo true 
 /**
  * Definition for singly-linked list.
  * class ListNode {
@@ -1332,7 +1332,7 @@ class Solution {
 }
 1480 Running Sum of 1d Array
 
-Creo que este era el mas facil de todos, uso un for que recorre todo el areglo, y guardo cada caracter en un acumulador y lo voy sumando (acumulando) hasta que se acaba el arreglo, y regreso la suma final
+Creo que este era el mas facil de todos, uso un for que recorre todo el areglo, y guardo cada caracter en un acumulador y lo voy sumando (acumulando) con el numero siguiene hasta que se acaba el arreglo, y regreso la suma final
 class Solution {
     public int[] runningSum(int[] nums) {
         for (int i=1;i<nums.length;i++){
